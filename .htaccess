@@ -1,5 +1,9 @@
-RedirectMatch 404 /\.git
-RedirectMatch 404 /\.env
+Options -Indexes
+
+# Block sensitive dotfiles, internals, installers, and build metadata.
+RedirectMatch 404 (?i)/\.(git|env|user\.ini|wb-deploy\.json|phpunit\.cache|gitignore|gitattributes)
+RedirectMatch 404 (?i)/(app|storage|vendor|node_modules|tests|tools|install)(/|$)
+RedirectMatch 404 (?i)/(composer(\.json|\.lock|\.phar)?|package(-lock)?\.json|vite\.config\.js|phpunit\.xml|README\.md|install\.sh|dev-router\.php)$
 
 # COEP require-corp (sent by the PHP pages for cross-origin isolation)
 # makes the browser reject subresource responses that do not declare a
