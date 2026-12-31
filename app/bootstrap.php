@@ -11,7 +11,13 @@ if (!defined('WB_ROOT')) {
 }
 
 if (!defined('WB_STORAGE')) {
-    define('WB_STORAGE', WB_ROOT . DIRECTORY_SEPARATOR . 'storage');
+    $envStorage = getenv('WB_STORAGE_PATH');
+    define(
+        'WB_STORAGE',
+        is_string($envStorage) && $envStorage !== ''
+            ? rtrim($envStorage, '/\\')
+            : WB_ROOT . DIRECTORY_SEPARATOR . 'storage'
+    );
 }
 
 require_once __DIR__ . '/helpers.php';
