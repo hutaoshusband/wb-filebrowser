@@ -20,6 +20,7 @@ function wb_detect_base_path(): string
 
     $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
     $scriptFile = str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME'] ?? '');
+    $scriptFile = preg_replace('#^proxy:(?:unix:[^|]+\|)?fcgi://[^/]+/+#i', '/', $scriptFile) ?? $scriptFile;
     $projectRoot = str_replace('\\', '/', realpath(WB_ROOT) ?: WB_ROOT);
 
     if ($scriptName === '' || $scriptFile === '' || !str_starts_with($scriptFile, $projectRoot)) {
