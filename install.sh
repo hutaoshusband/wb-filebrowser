@@ -3,6 +3,10 @@ set -e
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR"
+if [ -e storage/installed.lock ] || [ -e storage/config.php ] || [ -L storage ]; then
+    echo "Existing or linked storage detected. Use the deployment runbook in ARCHITECTURE.md." >&2
+    exit 1
+fi
 
 err() { echo "[error] $1"; exit 1; }
 
@@ -76,7 +80,7 @@ npm run build 2>&1
 for d in storage storage/uploads storage/chunks storage/sessions storage/logs storage/probe; do
     mkdir -p "$DIR/$d"
 done
-chmod -R 775 "$DIR/storage"
+chmod 0700 "$DIR/storage"
 
 # chown to webserver user if running as root
 if [ "$EUID" -eq 0 ]; then

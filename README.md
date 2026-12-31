@@ -1,5 +1,7 @@
 # wb-filebrowser
 
+Start with [Application architecture](ARCHITECTURE.md).
+
 A web-based file browser built with PHP and Vue.
 
 ## Requirements
@@ -33,7 +35,8 @@ composer install --no-dev --optimize-autoloader
 npm ci
 npm run build
 mkdir -p storage/{uploads,chunks,sessions,logs,probe}
-chmod -R 775 storage/
+chmod 0700 storage/
+# Replace www-data with your PHP runtime user and group.
 sudo chown -R www-data:www-data storage/
 ```
 
