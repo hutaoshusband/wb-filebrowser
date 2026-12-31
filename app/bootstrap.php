@@ -40,7 +40,8 @@ require_once __DIR__ . '/IpBanService.php';
 require_once __DIR__ . '/AutomationRunner.php';
 
 if (!defined('WB_BASE_PATH')) {
-    define('WB_BASE_PATH', wb_detect_base_path());
+    $envBase = getenv('WB_BASE_PATH');
+    define('WB_BASE_PATH', is_string($envBase) && $envBase !== '' ? rtrim($envBase, '/') : wb_detect_base_path());
 }
 
 Installer::ensureRuntimeDirectories();
